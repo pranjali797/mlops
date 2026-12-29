@@ -7,7 +7,7 @@ from sklearn.metrics import accuracy_score, classification_report
 
 df = pd.read_csv(r"C:\Users\Hp\OneDrive\Desktop\mlops_prac_2\iris\Iris.csv")
 
-X = df[["SepalLengthCm", "SepalWidthCm"]]
+X = df.drop(columns=["Id", "Species"])
 y = df["Species"]
 
 X_train, X_test, y_train, y_test = train_test_split(
@@ -18,10 +18,9 @@ scaler = StandardScaler()
 X_train_scaled = scaler.fit_transform(X_train)
 X_test_scaled = scaler.transform(X_test)
 
-# A shallow, small forest is used to keep the demonstrated accuracy relatively low.
 model = RandomForestClassifier(
-    n_estimators=5,
-    max_depth=1,
+    n_estimators=100,
+    max_depth=None,
     random_state=42
 )
 model.fit(X_train_scaled, y_train)
