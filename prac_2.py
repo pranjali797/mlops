@@ -32,4 +32,5 @@ accuracy = accuracy_score(y_test, y_pred)
 print(f"Accuracy: {accuracy:.2f}")
 print(classification_report(y_test, y_pred))
 
+#joblib
 joblib.dump(model, "iris_model.joblib")
